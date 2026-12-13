@@ -5,7 +5,7 @@
  * Layout: main content (title, abstract, galleys) + glass sidebar (metadata)
  *}
 
-{include file="frontend/components/header.tpl"}
+{include file="frontend/components/header.tpl" pageTitleTranslated=$publication->getLocalizedFullTitle(null, 'html')|strip_unsafe_html}
 
 <main id="main-content" class="page-fade">
     <div class="article-layout">
@@ -23,6 +23,11 @@
             <h1 class="article-title">
                 {$publication->getLocalizedData('title')|escape}
             </h1>
+            {if $publication->getLocalizedData('subtitle')}
+                <p style="font-size: 1.15rem; color: var(--glass-text-muted); margin-top: -.75rem; margin-bottom: 1.25rem; line-height: 1.45;">
+                    {$publication->getLocalizedSubTitle(null, 'html')|strip_unsafe_html}
+                </p>
+            {/if}
 
             {* Authors *}
             {assign var="authors" value=$publication->getData('authors')}
@@ -49,11 +54,14 @@
             {/if}
 
             {* DOI badge *}
-            {if $publication->getData('pub-id::doi')}
+            {assign var="doiObject" value=$publication->getData('doiObject')}
+            {if $doiObject}
+                {assign var="doiUrl" value=$doiObject->getData('resolvingUrl')}
+                {assign var="doiValue" value=$doiObject->getData('doi')}
                 <div style="margin-bottom:1.5rem;">
-                    <a href="https://doi.org/{$publication->getData('pub-id::doi')|escape}" class="badge badge-accent"
+                    <a href="{$doiUrl|escape}" class="badge badge-accent"
                         target="_blank" rel="noopener noreferrer" style="font-size:.75rem;">
-                        DOI: {$publication->getData('pub-id::doi')|escape}
+                        DOI: {$doiValue|escape}
                     </a>
                 </div>
             {/if}
@@ -62,21 +70,32 @@
             {if $publication->getLocalizedData('abstract')}
                 <div class="glass-card abstract-section reveal">
                     <h2>{translate key="article.abstract"}</h2>
-                    <p>{$publication->getLocalizedData('abstract')|strip_tags|escape}</p>
+                    <div class="article-content">{$publication->getLocalizedData('abstract')|strip_unsafe_html}</div>
                 </div>
             {/if}
 
             {* Keywords *}
-            {if $publication->getData('keywords')}
+            {assign var="keywords" value=$publication->getLocalizedData('keywords')}
+            {if !empty($keywords)}
                 <div class="reveal" style="margin-bottom:2rem;">
                     <div style="font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
                         color:var(--color-accent-light);margin-bottom:.6rem;">
                         {translate key="article.subject"}
                     </div>
                     <div style="display:flex;flex-wrap:wrap;gap:.4rem;">
-                        {foreach from=$publication->getData('keywords') item=kw}
-                            <span class="badge badge-accent">{$kw|escape}</span>
+                        {foreach from=$keywords item=kw}
+                            <span class="badge badge-accent">{if is_array($kw)}{$kw.name|escape}{else}{$kw|escape}{/if}</span>
                         {/foreach}
+                    </div>
+                </div>
+            {/if}
+
+            {* Data Availability Statement (OJS 3.4/3.5) *}
+            {if $publication->getLocalizedData('dataAvailability')}
+                <div class="glass-card reveal" id="data-availability-statement" style="padding:1.5rem;margin-bottom:2rem;">
+                    <div class="sidebar-title">{translate key="submission.dataAvailability"}</div>
+                    <div class="article-content" style="font-size:.875rem;color:var(--glass-text-muted);line-height:1.7;">
+                        {$publication->getLocalizedData('dataAvailability')|strip_unsafe_html}
                     </div>
                 </div>
             {/if}
@@ -158,13 +177,13 @@
                     </div>
                 {/if}
 
-                {if $publication->getData('pub-id::doi')}
+                {if $doiObject}
                     <div class="meta-row">
                         <span class="meta-label">DOI</span>
                         <span class="meta-value" style="word-break:break-all;">
-                            <a href="https://doi.org/{$publication->getData('pub-id::doi')|escape}" target="_blank"
+                            <a href="{$doiUrl|escape}" target="_blank"
                                 rel="noopener noreferrer" style="color:var(--color-accent-light);text-decoration:none;">
-                                {$publication->getData('pub-id::doi')|truncate:30:"…"|escape}
+                                {$doiValue|truncate:30:"…"|escape}
                             </a>
                         </span>
                     </div>
@@ -215,8 +234,8 @@
                             {$issue->getVolume()}({$issue->getNumber()})
                             {if $publication->getData('pages')}, {$publication->getData('pages')|escape}{/if}.
                         {/if}
-                        {if $publication->getData('pub-id::doi')}
-                            https://doi.org/{$publication->getData('pub-id::doi')|escape}
+                        {if $doiObject}
+                            {$doiUrl|escape}
                         {/if}
                     </p>
                 </div>

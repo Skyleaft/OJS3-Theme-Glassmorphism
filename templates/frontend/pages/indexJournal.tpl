@@ -38,13 +38,11 @@
 
                 <div class="hero-actions">
                     {if $isUserLoggedIn}
-                        <a href="{url page='submission'}"
-                            class="glass-btn glass-btn-primary">
+                        <a href="{url page='submission'}" class="glass-btn glass-btn-primary">
                             {translate key="author.submit"}
                         </a>
                     {else}
-                        <a href="{url page='login' source=$smarty.server.REQUEST_URI}"
-                            class="glass-btn glass-btn-primary">
+                        <a href="{url page='login' source=$smarty.server.REQUEST_URI}" class="glass-btn glass-btn-primary">
                             {translate key="user.login"}
                         </a>
                         <a href="{url page="user" op="register" source=$source}" class="glass-btn glass-btn-ghost">
@@ -191,7 +189,8 @@
                                     <div class="toc-section" style="margin-bottom: 2.5rem;">
                                         {if $section.title}
                                             <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1.25rem;">
-                                                <h3 class="sidebar-title" style="margin-bottom: 0; white-space: nowrap; font-size: 1rem;">
+                                                <h3 class="sidebar-title"
+                                                    style="margin-bottom: 0; white-space: nowrap; font-size: 1rem;">
                                                     {$section.title|escape}
                                                 </h3>
                                                 <div style="height: 1px; background: var(--glass-border); flex: 1;"></div>
@@ -203,28 +202,35 @@
                                                 {assign var="publication" value=$article->getCurrentPublication()}
                                                 <div class="glass-card article-row-card"
                                                     style="padding: 1.5rem; transition: transform .2s ease, background .2s ease;">
-                                                    <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 1.5rem; flex-wrap: wrap;">
+                                                    <div
+                                                        style="display: flex; justify-content: space-between; align-items: flex-start; gap: 1.5rem; flex-wrap: wrap;">
                                                         <div style="flex: 1; min-width: 260px;">
-                                                            <h4 style="font-size: 1.05rem; margin-bottom: .5rem; line-height: 1.4; font-weight: 600;">
+                                                            <h4
+                                                                style="font-size: 1.05rem; margin-bottom: .5rem; line-height: 1.4; font-weight: 600;">
                                                                 <a href="{url page="article" op="view" path=$article->getBestId()}"
                                                                     style="color: inherit; text-decoration: none; transition: color .2s;">
                                                                     {$publication->getLocalizedData('title')|strip_tags}
                                                                 </a>
                                                             </h4>
 
-                                                            <div style="font-size: .85rem; color: var(--glass-text-muted); margin-bottom: .75rem; font-weight: 500;">
+                                                            <div
+                                                                style="font-size: .85rem; color: var(--glass-text-muted); margin-bottom: .75rem; font-weight: 500;">
                                                                 {$publication->getAuthorString($authorUserGroups)|escape}
                                                             </div>
 
-                                                            {if $publication->getData('pub-id::doi')}
+                                                            {assign var="doiObject" value=$publication->getData('doiObject')}
+                                                            {if $doiObject}
                                                                 <div style="margin-bottom: .75rem;">
-                                                                    <a href="https://doi.org/{$publication->getData('pub-id::doi')|escape}" target="_blank" rel="noopener noreferrer" style="font-size: .75rem; color: var(--color-accent-light); text-decoration: none;">
-                                                                        https://doi.org/{$publication->getData('pub-id::doi')|escape}
+                                                                    <a href="{$doiObject->getData('resolvingUrl')|escape}" target="_blank"
+                                                                        rel="noopener noreferrer"
+                                                                        style="font-size: .75rem; color: var(--color-accent-light); text-decoration: none;">
+                                                                        {$doiObject->getData('resolvingUrl')|escape}
                                                                     </a>
                                                                 </div>
                                                             {/if}
 
-                                                            <div style="display: flex; align-items: center; gap: .75rem; flex-wrap: wrap;">
+                                                            <div
+                                                                style="display: flex; align-items: center; gap: .75rem; flex-wrap: wrap;">
                                                                 {foreach from=$publication->getData('galleys') item=galley}
                                                                     <a class="glass-btn glass-btn-primary"
                                                                         style="padding: .35rem .75rem; font-size: .75rem; border-radius: .5rem; font-weight: 600;"
@@ -232,7 +238,9 @@
                                                                         <svg width="12" height="12" viewBox="0 0 24 24" fill="none"
                                                                             stroke="currentColor" stroke-width="2.5"
                                                                             style="margin-right: .3rem;">
-                                                                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                                                            <path
+                                                                                d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z">
+                                                                            </path>
                                                                             <polyline points="14 2 14 8 20 8"></polyline>
                                                                             <line x1="16" y1="13" x2="8" y2="13"></line>
                                                                             <line x1="16" y1="17" x2="8" y2="17"></line>

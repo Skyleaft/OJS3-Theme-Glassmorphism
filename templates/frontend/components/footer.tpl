@@ -11,27 +11,31 @@
 
         {* Brand column *}
         <div>
-            <div class="footer-brand-name">{$currentJournal->getLocalizedName()|escape}</div>
-            <p class="footer-brand-desc">
-                {$currentJournal->getLocalizedDescription()|strip_tags|truncate:160:"…"|escape}
-            </p>
+            {if $currentJournal}
+                <div class="footer-brand-name">{$currentJournal->getLocalizedName()|escape}</div>
+                <p class="footer-brand-desc">
+                    {$currentJournal->getLocalizedDescription()|strip_tags|truncate:160:"…"|escape}
+                </p>
 
-            {* ISSN *}
-            {assign var="pIssn" value=$currentJournal->getData('printIssn')}
-            {assign var="eIssn" value=$currentJournal->getData('onlineIssn')}
-            {if $pIssn || $eIssn}
-                <div style="margin-top:1.25rem;display:flex;flex-direction:column;gap:.35rem;">
-                    {if $pIssn}
-                        <span style="font-size:.75rem;color:#64748b;">
-                            {translate key="journal.pIssn"}: <strong style="color:#94a3b8;">{$pIssn|escape}</strong>
-                        </span>
-                    {/if}
-                    {if $eIssn}
-                        <span style="font-size:.75rem;color:#64748b;">
-                            {translate key="journal.eIssn"}: <strong style="color:#94a3b8;">{$eIssn|escape}</strong>
-                        </span>
-                    {/if}
-                </div>
+                {* ISSN *}
+                {assign var="pIssn" value=$currentJournal->getData('printIssn')}
+                {assign var="eIssn" value=$currentJournal->getData('onlineIssn')}
+                {if $pIssn || $eIssn}
+                    <div style="margin-top:1.25rem;display:flex;flex-direction:column;gap:.35rem;">
+                        {if $pIssn}
+                            <span style="font-size:.75rem;color:#64748b;">
+                                {translate key="journal.pIssn"}: <strong style="color:#94a3b8;">{$pIssn|escape}</strong>
+                            </span>
+                        {/if}
+                        {if $eIssn}
+                            <span style="font-size:.75rem;color:#64748b;">
+                                {translate key="journal.eIssn"}: <strong style="color:#94a3b8;">{$eIssn|escape}</strong>
+                            </span>
+                        {/if}
+                    </div>
+                {/if}
+            {else}
+                <div class="footer-brand-name">{$siteTitle|default:""|escape}</div>
             {/if}
         </div>
 
@@ -51,7 +55,11 @@
         <div>
             <div class="footer-col-title">{translate key="about.aboutTheJournal"}</div>
             <ul class="footer-links">
-                <li><a href="{url page='about' op='editorialTeam'}">{translate key="about.editorialTeam"}</a></li>
+                {if $currentContext && $currentContext->getData('enableEnrollmentMasthead')}
+                    <li><a href="{url page='about' op='editorialMasthead'}">{translate key="about.editorialMasthead"}</a></li>
+                {else}
+                    <li><a href="{url page='about' op='editorialTeam'}">{translate key="about.editorialTeam"}</a></li>
+                {/if}
                 <li><a href="{url page='about' op='contact'}">{translate key="about.contact"}</a></li>
                 <li><a href="{url page='about' op='privacy'}">{translate key="about.privacyStatement"}</a></li>
             </ul>
@@ -86,7 +94,7 @@
     <div class="footer-bottom">
         <span>
             &copy; {$smarty.now|date_format:"%Y"}
-            {$currentJournal->getLocalizedName()|escape}.
+            {if $currentJournal}{$currentJournal->getLocalizedName()|escape}.{elseif $siteTitle}{$siteTitle|escape}.{/if}
             {translate key="common.copyright"}.
         </span>
         <span style="display:flex;align-items:center;gap:.5rem;">

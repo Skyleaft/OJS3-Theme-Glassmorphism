@@ -14,7 +14,7 @@
             style="width:300px;height:300px;top:-80px;left:10%;opacity:.6;"></div>
 
         <div style="position:relative;z-index:1;">
-            <span class="section-eyebrow">{$currentJournal->getLocalizedName()|escape}</span>
+            <span class="section-eyebrow">{if $currentJournal}{$currentJournal->getLocalizedName()|escape}{elseif $siteTitle}{$siteTitle|escape}{/if}</span>
             <h1 class="section-title" id="page-heading" style="margin:.5rem 0 1.5rem;">
                 {if $pageTitle}{$pageTitle|escape}{else}{$title|escape}{/if}
             </h1>        </div>

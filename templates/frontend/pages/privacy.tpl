@@ -4,7 +4,7 @@
  * Glass Theme — Privacy Policy page
  *}
 
-{include file="frontend/components/header.tpl"}
+{include file="frontend/components/header.tpl" pageTitle="manager.setup.privacyStatement"}
 
 <main id="main-content" class="page-fade">
 

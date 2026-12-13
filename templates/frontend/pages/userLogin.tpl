@@ -4,7 +4,7 @@
  * Glass Theme — Login page
  *}
 
-{include file="frontend/components/header.tpl"}
+{include file="frontend/components/header.tpl" pageTitle="user.login"}
 
 <main id="main-content" class="page-fade">
 
@@ -67,6 +67,27 @@
                             {translate key="user.login.forgotPassword"}
                         </a>
                     </div>
+
+                    {* reCAPTCHA spam blocker (OJS 3.5) *}
+                    {if $recaptchaPublicKey}
+                        <fieldset class="recaptcha_wrapper" style="margin-bottom: 1.5rem; border: none; padding: 0; display: flex; justify-content: center;">
+                            <div class="fields">
+                                <div class="recaptcha">
+                                    <div class="g-recaptcha" data-sitekey="{$recaptchaPublicKey|escape}"></div>
+                                    <label for="g-recaptcha-response" style="display:none;" hidden>Recaptcha response</label>
+                                </div>
+                            </div>
+                        </fieldset>
+                    {/if}
+
+                    {* Altcha spam blocker (OJS 3.5) *}
+                    {if $altchaEnabled}
+                        <fieldset class="altcha_wrapper" style="margin-bottom: 1.5rem; border: none; padding: 0;">
+                            <div class="fields">
+                                <altcha-widget challengejson='{$altchaChallenge|@json_encode}' floating></altcha-widget>
+                            </div>
+                        </fieldset>
+                    {/if}
 
                     <button type="submit" class="glass-btn glass-btn-primary" style="width: 100%; justify-content: center; padding: .875rem;">
                         {translate key="user.login"}

@@ -43,10 +43,15 @@
     {call_hook name="Templates::Common::Header::PageHeader"}
 
     {* Get ISSN data for display *}
-    {assign var="onlineIssn" value=$currentJournal->getData('onlineIssn')}
-    {assign var="printIssn" value=$currentJournal->getData('printIssn')}
-    {assign var="journalAcronym" value=$currentJournal->getLocalizedAcronym()}
-    {assign var="publisherInst" value=$currentJournal->getData('publisherInstitution')}
+    {if $currentJournal}
+        {assign var="onlineIssn" value=$currentJournal->getData('onlineIssn')}
+        {assign var="printIssn" value=$currentJournal->getData('printIssn')}
+        {assign var="journalAcronym" value=$currentJournal->getLocalizedAcronym()}
+        {assign var="publisherInst" value=$currentJournal->getData('publisherInstitution')}
+        {assign var="contextTitle" value=$currentJournal->getLocalizedName()}
+    {else}
+        {assign var="contextTitle" value=$siteTitle|default:""}
+    {/if}
 
     {* ═══════════════════════════════════════════════════════════════════════════
        LAYER 1: TOP BAR (Announcement, Open Access Badge, ISSN, Theme & Locale)
@@ -153,15 +158,15 @@
 
             {* Brand / Logo *}
             <a class="nav-brand" href="{url page='index'}"
-               aria-label="{$currentJournal->getLocalizedName()|escape}">
+               aria-label="{$contextTitle|escape}">
                 {if $displayPageHeaderLogo}
                     <img src="{$publicFilesDir}/{$displayPageHeaderLogo.uploadName|escape:"url"}"
-                         alt="{$displayPageHeaderLogo.altText|escape|default:$currentJournal->getLocalizedName()|escape}"
+                         alt="{$displayPageHeaderLogo.altText|escape|default:$contextTitle|escape}"
                          class="nav-brand-img"
                          style="max-height:36px;width:auto;object-fit:contain;">
-                {elseif $currentJournal->getData('journalThumbnail')}
+                {elseif $currentJournal && $currentJournal->getData('journalThumbnail')}
                     <img src="{$publicFilesDir}/{$currentJournal->getData('journalThumbnail')|escape}"
-                         alt="{$currentJournal->getLocalizedName()|escape}"
+                         alt="{$contextTitle|escape}"
                          width="34" height="34"
                          class="nav-brand-img"
                          style="border-radius:8px;object-fit:cover;">
@@ -171,12 +176,12 @@
                             <rect width="32" height="32" rx="8" fill="var(--color-accent)" opacity=".95"/>
                             <text x="16" y="22" text-anchor="middle" fill="white"
                                   font-family="Inter,sans-serif" font-size="15" font-weight="700">
-                                {$currentJournal->getLocalizedName()|substr:0:1|upper|default:"J"}
+                                {$contextTitle|substr:0:1|upper|default:"J"}
                             </text>
                         </svg>
                     </div>
                 {/if}
-                <span class="nav-brand-title">{$currentJournal->getLocalizedName()|truncate:32:"…"}</span>
+                <span class="nav-brand-title">{$contextTitle|truncate:32:"…"}</span>
             </a>
 
             {* Desktop navigation links *}
@@ -284,7 +289,7 @@
                 {/if}
 
                 {* Submit/Register CTA Button *}
-                {if $currentJournal->getData('allowPublicRegistration') || $isUserLoggedIn}
+                {if ($currentJournal && $currentJournal->getData('allowPublicRegistration')) || !$disableUserReg || $isUserLoggedIn}
                     <a class="glass-btn glass-btn-primary nav-cta-btn"
                        href="{if $isUserLoggedIn}
                                   {url page='submission'}

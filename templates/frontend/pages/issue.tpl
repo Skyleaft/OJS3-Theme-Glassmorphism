@@ -4,7 +4,7 @@
  * Glass Theme — Single Issue view (Table of Contents)
  *}
 
-{include file="frontend/components/header.tpl"}
+{include file="frontend/components/header.tpl" pageTitleTranslated=$issue->getIssueIdentification()|escape}
 
 <main id="main-content" class="page-fade">
 
@@ -131,27 +131,35 @@
                         </div>
                     {/if}
 
-                    <div class="glass-card" style="padding: 1.5rem;">
-                        <h3 class="sidebar-title">{translate key="plugins.themes.glassTheme.journalInfo"}</h3>
-                        <div style="margin-top: 1rem; display: flex; flex-direction: column; gap: .75rem;">
-                            <div class="meta-row"
-                                style="padding: .75rem; background: rgba(255,255,255,0.03); border-radius: .5rem; border: 1px solid var(--glass-border); flex-direction: column; align-items: flex-start;">
-                                <div
-                                    style="font-size: .7rem; color: var(--glass-text-subtle); text-transform: uppercase;">
-                                    {translate key="journal.pIssn"}</div>
-                                <div style="font-size: .9rem; font-weight: 600;">
-                                    {$currentJournal->getData('printIssn')|escape}</div>
-                            </div>
-                            <div class="meta-row"
-                                style="padding: .75rem; background: rgba(255,255,255,0.03); border-radius: .5rem; border: 1px solid var(--glass-border); flex-direction: column; align-items: flex-start;">
-                                <div
-                                    style="font-size: .7rem; color: var(--glass-text-subtle); text-transform: uppercase;">
-                                    {translate key="journal.eIssn"}</div>
-                                <div style="font-size: .9rem; font-weight: 600;">
-                                    {$currentJournal->getData('onlineIssn')|escape}</div>
+                    {assign var="printIssn" value=$currentContext->getData('printIssn')}
+                    {assign var="onlineIssn" value=$currentContext->getData('onlineIssn')}
+                    {if $printIssn || $onlineIssn}
+                        <div class="glass-card" style="padding: 1.5rem;">
+                            <h3 class="sidebar-title">{translate key="plugins.themes.glassTheme.journalInfo"}</h3>
+                            <div style="margin-top: 1rem; display: flex; flex-direction: column; gap: .75rem;">
+                                {if $printIssn}
+                                    <div class="meta-row"
+                                        style="padding: .75rem; background: rgba(255,255,255,0.03); border-radius: .5rem; border: 1px solid var(--glass-border); flex-direction: column; align-items: flex-start;">
+                                        <div
+                                            style="font-size: .7rem; color: var(--glass-text-subtle); text-transform: uppercase;">
+                                            {translate key="journal.pIssn"}</div>
+                                        <div style="font-size: .9rem; font-weight: 600;">
+                                            {$printIssn|escape}</div>
+                                    </div>
+                                {/if}
+                                {if $onlineIssn}
+                                    <div class="meta-row"
+                                        style="padding: .75rem; background: rgba(255,255,255,0.03); border-radius: .5rem; border: 1px solid var(--glass-border); flex-direction: column; align-items: flex-start;">
+                                        <div
+                                            style="font-size: .7rem; color: var(--glass-text-subtle); text-transform: uppercase;">
+                                            {translate key="journal.eIssn"}</div>
+                                        <div style="font-size: .9rem; font-weight: 600;">
+                                            {$onlineIssn|escape}</div>
+                                    </div>
+                                {/if}
                             </div>
                         </div>
-                    </div>
+                    {/if}
                 </aside>
             </div>
         </div>

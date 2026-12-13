@@ -6,7 +6,7 @@
  * For PDF galleys, OJS usually uses a plugin like pdfJsViewer.
  *}
 
-{include file="frontend/components/header.tpl"}
+{include file="frontend/components/header.tpl" pageTitleTranslated=$publication->getLocalizedFullTitle(null, 'html')|strip_unsafe_html}
 
 <main id="main-content" class="page-fade">
     <div class="galley-view-layout">

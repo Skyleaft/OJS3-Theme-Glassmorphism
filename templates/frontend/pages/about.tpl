@@ -4,7 +4,7 @@
  * Glass Theme — About page
  *}
 
-{include file="frontend/components/header.tpl"}
+{include file="frontend/components/header.tpl" pageTitle="about.aboutTheJournal"}
 
 <main id="main-content" class="page-fade">
 
@@ -39,10 +39,17 @@
                 {* Optional: Editorial Team Link *}
                 <div
                     style="margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--glass-border); display: flex; gap: 1rem; flex-wrap: wrap;">
-                    <a href="{url page='about' op='editorialTeam'}"
-                        class="glass-btn glass-btn-ghost">
-                        {translate key="about.editorialTeam"}
-                    </a>
+                    {if $currentContext && $currentContext->getData('enableEnrollmentMasthead')}
+                        <a href="{url page='about' op='editorialMasthead'}"
+                            class="glass-btn glass-btn-ghost">
+                            {translate key="about.editorialMasthead"}
+                        </a>
+                    {else}
+                        <a href="{url page='about' op='editorialTeam'}"
+                            class="glass-btn glass-btn-ghost">
+                            {translate key="about.editorialTeam"}
+                        </a>
+                    {/if}
                     <a href="{url page='about' op='submissions'}"
                         class="glass-btn glass-btn-ghost">
                         {translate key="about.submissions"}

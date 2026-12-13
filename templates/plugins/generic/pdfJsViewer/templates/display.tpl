@@ -16,8 +16,8 @@
     
     <style>
         :root {
-            --color-accent: #6366f1;
-            --color-accent-light: #818cf8;
+            --color-accent: var(--glass-accent, #6366f1);
+            --color-accent-light: var(--glass-accent-light, #818cf8);
             --glass-border: rgba(255, 255, 255, 0.1);
         }
 

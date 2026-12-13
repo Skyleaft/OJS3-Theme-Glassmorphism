@@ -4,7 +4,7 @@
  * Glass Theme — Issue Archive page (List of all issues)
  *}
 
-{include file="frontend/components/header.tpl"}
+{include file="frontend/components/header.tpl" pageTitle="archive.archives"}
 
 <main id="main-content" class="page-fade">
 

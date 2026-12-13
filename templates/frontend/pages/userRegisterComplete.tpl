@@ -3,7 +3,7 @@
  *
  * Glass Theme — Registration success page
  *}
-{include file="frontend/components/header.tpl"}
+{include file="frontend/components/header.tpl" pageTitle="user.register.registrationCompleted"}
 
 <main id="main-content" class="page-fade">
 
@@ -33,7 +33,7 @@
                 </div>
 
                 <div style="display: flex; flex-direction: column; gap: 1rem; align-items: stretch; max-width: 320px; margin: 0 auto;">
-                    <a href="{url page="submission" op="wizard"}" class="glass-btn glass-btn-primary" style="justify-content: center; padding: 1rem;">
+                    <a href="{url page="submission"}" class="glass-btn glass-btn-primary" style="justify-content: center; padding: 1rem;">
                         <span>📝</span> {translate key="author.submit"}
                     </a>
                     

@@ -4,7 +4,7 @@
  * Glass Theme — Contact page
  *}
 
-{include file="frontend/components/header.tpl"}
+{include file="frontend/components/header.tpl" pageTitle="about.contact"}
 
 <main id="main-content" class="page-fade">
 

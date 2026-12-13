@@ -294,7 +294,7 @@
                        href="{if $isUserLoggedIn}
                                   {url page='submission'}
                               {else}
-                                  {url page='register'}
+                                  {url page='user' op='register'}
                               {/if}">
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             {if $isUserLoggedIn}
@@ -407,7 +407,7 @@
                 {else}
                 <li style="margin-top:0.5rem;display:flex;flex-direction:column;gap:0.5rem;">
                     <a class="glass-btn glass-btn-primary" style="width:100%;justify-content:center;"
-                       href="{url page='register'}">
+                       href="{url page='user' op='register'}">
                         {translate key="user.register"}
                     </a>
                     <a class="glass-btn glass-btn-ghost" style="width:100%;justify-content:center;"
